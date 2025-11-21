@@ -76,7 +76,8 @@ function generateStars() {
         starEl.dataset.brightness = data.brightness;
         starEl.dataset.distance = data.distance;
         starEl.dataset.temperature = data.temperature;
-      starEl.dataset.img = data.image;
+        starEl.dataset.img = data.image;
+        starEl.dataset.description = data.description;
 
         starEl.addEventListener("mouseenter", e => showInfo(e, starEl));
         starEl.addEventListener("mouseleave", hideInfo);
@@ -89,7 +90,6 @@ function generateStars() {
     connectNearest(stars);
 }
 
-// Connect the nearest stars
 function connectNearest(stars) {
     lines.innerHTML = "";
 
@@ -132,9 +132,11 @@ function showInfo(e, starEl) {
     infoCard.innerHTML = `
         <strong>${starEl.dataset.name}</strong><br>
         <img class="infoCard" src=${starEl.dataset.img} alt=${starEl.dataset.name}></img>
+        <p><i>${starEl.dataset.description}</i></p>   
         Brightness: ${starEl.dataset.brightness}<br>
         Distance: ${starEl.dataset.distance}<br>
         Temperature: ${starEl.dataset.temperature}
+        
 
     `;
 }
