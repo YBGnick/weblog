@@ -2,7 +2,7 @@ const STAR_COUNT = 12;
 const sky = document.getElementById("sky");
 const lines = document.getElementById("lines");
 const infoCard = document.getElementById("info-card");
-
+// done
 function randomRange(min, max) {
     return Math.random() * (max - min) + min;
 }
